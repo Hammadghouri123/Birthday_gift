@@ -1,0 +1,151 @@
+body {
+    /* Layout and background */
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #fce4ec; /* Light pink background */
+    text-align: center;
+    color: #4a148c; /* Deep purple text */
+    padding: 20px;
+    box-sizing: border-box; /* Ensures padding doesn't push element outside of screen on mobile */
+}
+
+.container {
+    /* Box styling and animation */
+    padding: 40px;
+    border-radius: 15px;
+    background-color: #ffffff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    max-width: 600px; /* Max size for desktop readability */
+    width: 100%; /* Ensures it shrinks on mobile */
+    /* Animation settings */
+    opacity: 0;
+    animation: fadeIn 2s ease-out 0.5s forwards;
+}
+
+/* Keyframe for the main fade-in effect */
+@keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    /* Title styling */
+    color: #e91e63;
+    font-size: 2.8em;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #e91e63;
+    padding-bottom: 10px;
+}
+
+.message {
+    /* Main instruction text */
+    font-size: 1.6em;
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+
+#reasons-count {
+    /* The Counter Number (showing total reasons) */
+    display: inline-block;
+    font-size: 3.5em;
+    font-weight: bold;
+    color: #ff5252;
+    margin: 0 5px;
+    padding: 0 5px;
+    border-bottom: 4px solid #ff5252;
+    text-shadow: 0 0 15px rgba(255, 82, 82, 0.8);
+    transition: transform 0.2s ease-in-out;
+}
+
+#reasons-count:hover {
+    transform: scale(1.05);
+}
+
+.reason-display {
+    /* Styling for the revealed reason text */
+    font-size: 1.4em;
+    color: #6a1b9a;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 30px auto;
+    padding: 15px;
+    border: 1px dashed #ce93d8;
+    border-radius: 10px;
+    background-color: #f3e5f5;
+    font-style: italic;
+}
+
+/* Animation for when a new reason appears */
+@keyframes reasonFadeIn {
+    0% { opacity: 0; transform: translateY(-10px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.reason-display.fade-in {
+    animation: reasonFadeIn 0.8s ease-out forwards;
+}
+
+#next-reason-btn {
+    /* Button styling */
+    background-color: #e91e66;
+    color: white;
+    padding: 15px 30px;
+    font-size: 1.3em;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 20px;
+    box-shadow: 0 4px 10px rgba(233, 30, 102, 0.4);
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+#next-reason-btn:hover {
+    background-color: #c2185b;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(233, 30, 102, 0.6);
+}
+
+#next-reason-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(233, 30, 102, 0.4);
+}
+
+.signature {
+    /* Signature styling */
+    margin-top: 40px;
+    font-style: italic;
+    font-size: 1.2em;
+    color: #888;
+    border-top: 1px dashed #ccc;
+    padding-top: 15px;
+}
+
+/* --- MOBILE RESPONSIVENESS ADJUSTMENTS --- */
+@media (max-width: 600px) {
+    .container {
+        padding: 25px; /* Reduce padding on small screens */
+    }
+    h1 {
+        font-size: 2em; /* Smaller title */
+    }
+    .message {
+        font-size: 1.2em; /* Smaller instruction text */
+    }
+    #reasons-count {
+        font-size: 2.5em; /* Smaller counter number */
+    }
+    .reason-display {
+        font-size: 1.1em; /* Smaller reason text */
+        min-height: 60px;
+    }
+    #next-reason-btn {
+        padding: 12px 25px;
+        font-size: 1.1em; /* Smaller button text and padding */
+    }
+}
